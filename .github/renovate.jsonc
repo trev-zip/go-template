@@ -5,7 +5,7 @@
   "onboarding": false,
   "requireConfig": "ignored",
   "platform": "github",
-  "repositories": ["spotdemo4/go-template"],
+  "repositories": ["trev-zip/go-template"],
   "allowedCommands": ["^nix run \\.#update-deps$"],
 
   // repository
