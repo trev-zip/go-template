@@ -295,23 +295,28 @@ test_t3_worktree_setup() (
     assert_eq "$(cat "$worktree/direnv.log")" $'allow\nexec . true' 'direnv calls'
   }
 
-  # The project root has no .env, as after init.sh
+  # The project root has no .env or .envrc.local, as after init.sh
   setup_worktree
   run_setup
-  assert_missing "$worktree/.env"
+  assert_missing "$worktree/.env" "$worktree/.envrc.local"
 
-  # The project root's .env is copied
+  # The project root's .env and .envrc.local are copied
   setup_worktree
   printf 'KEY=value\n' >"$root/.env"
+  printf 'export KEY=value\n' >"$root/.envrc.local"
   run_setup
   assert_eq "$(cat "$worktree/.env")" KEY=value '.env copied from the root'
+  assert_eq "$(cat "$worktree/.envrc.local")" 'export KEY=value' '.envrc.local copied from the root'
 
-  # An existing .env in the worktree is kept
+  # Existing files in the worktree are kept
   setup_worktree
   printf 'KEY=value\n' >"$root/.env"
+  printf 'export KEY=value\n' >"$root/.envrc.local"
   printf 'KEY=other\n' >"$worktree/.env"
+  printf 'export KEY=other\n' >"$worktree/.envrc.local"
   run_setup
   assert_eq "$(cat "$worktree/.env")" KEY=other 'existing .env'
+  assert_eq "$(cat "$worktree/.envrc.local")" 'export KEY=other' 'existing .envrc.local'
 )
 
 test_rollback() (
