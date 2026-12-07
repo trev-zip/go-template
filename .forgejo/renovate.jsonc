@@ -59,6 +59,14 @@
         "commands": ["nix run .#update-deps"],
         "executionMode": "branch"
       }
+    },
+    {
+      // a minor toolchain update is a new go release, so review it by hand
+      "matchManagers": ["gomod"],
+      "matchDepNames": ["go"],
+      "matchDepTypes": ["toolchain"],
+      "matchUpdateTypes": ["minor"],
+      "automerge": false
     }
   ]
 }
