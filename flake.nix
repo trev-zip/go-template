@@ -42,7 +42,7 @@
             env.GOTOOLCHAIN = "local";
             packages = with pkgs; [
               # go
-              trev.go-latest
+              trev.go
               gopls
               gotools
               golangci-lint
@@ -78,13 +78,13 @@
           update = pkgs.mkShell {
             packages = with pkgs; [
               trev.renovate
-              trev.go-latest # go mod tidy
+              trev.go # go mod tidy
             ];
           };
 
           vulnerable = pkgs.mkShell {
             packages = with pkgs; [
-              trev.go-latest
+              trev.go
               govulncheck # go
               flake-checker # nix
               zizmor # actions
@@ -96,7 +96,7 @@
         apps = pkgs.trev.libs.mkApps {
           update-deps = {
             packages = with pkgs; [
-              trev.go-latest
+              trev.go
               gomod2nix.packages.${system}.default
             ];
             script = ''
@@ -214,7 +214,7 @@
               version=$(go env GOVERSION)
               if [[ -n "$toolchain" && "$(printf '%s\n' "$toolchain" "$version" | sort -V | tail -n 1)" != "$version" ]]; then
                 echo "go.mod's toolchain line is $toolchain, but the package is built with $version" >&2
-                echo "run 'nix flake update trevpkgs' once trevpkgs' go-latest has $toolchain" >&2
+                echo "run 'nix flake update trevpkgs' once trev.go in trevpkgs has $toolchain" >&2
                 exit 1
               fi
             '';
@@ -224,7 +224,7 @@
             root = ./.;
             packages = with pkgs; [
               git
-              trev.go-latest
+              trev.go
               jq
               shellcheck
               self.formatter.${system}

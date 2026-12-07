@@ -48,7 +48,7 @@
     },
     {
       // includes go.mod's toolchain line, which tracks upstream go releases. Its
-      // PRs fail the go-toolchain check until the locked trevpkgs' go-latest has
+      // PRs fail the go-toolchain check until trev.go in the locked trevpkgs has
       // the release, then lock file maintenance brings it in and they're rebased
       "matchManagers": ["gomod"],
       "addLabels": ["go"],
