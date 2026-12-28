@@ -114,7 +114,7 @@
           default = pkgs.trev.libs.mkGoModule (
             final: with pkgs.lib; {
               pname = "go-template";
-              version = "0.24.4";
+              version = "0.24.5";
 
               src = fileset.toSource {
                 root = ./.;
