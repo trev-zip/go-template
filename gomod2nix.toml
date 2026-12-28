@@ -5,5 +5,5 @@ cachePackages = [
 
 [mod]
   [mod.'github.com/urfave/cli/v3']
-    version = 'v3.17.0'
-    hash = 'sha256-Pje6UA144zi0NRuYQV8L0msEUDaN6xmaot0VcNK+riQ='
+    version = 'v3.17.1'
+    hash = 'sha256-DqKVIPU7vez2pN5G9SSeNn0snqQdiQBNa0iGmXi8VDk='
